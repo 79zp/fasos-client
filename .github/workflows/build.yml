@@ -1,0 +1,18 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: src-tauri
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo install tauri-cli --version "^2" --locked
+      - run: cargo test
+      - run: cargo tauri build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FasosClient-instalador
+          path: src-tauri/target/release/bundle/nsis/*.exe
