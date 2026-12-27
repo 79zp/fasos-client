@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Faso's Client</title>
+<style>
+body{margin:0;padding:28px;background:#0B0B10;color:#F5F3FF;font:15px "Segoe UI",sans-serif}
+h1{margin:0;font-size:32px}p,small{color:#9CA3AF}
+section{background:#12121A;border-radius:10px;padding:16px;margin-top:14px}
+button,input,select{font:inherit;padding:9px 14px;border-radius:7px;border:1px solid #333348;background:#1b1b27;color:inherit}
+#play{background:#A78BFA;color:#0B0B10;font-weight:700;padding:12px 48px;border:0}
+input{width:55%}meter{width:100%}
+body.fx section{box-shadow:0 0 24px #60a5fa18;border:1px solid #a78bfa33}
+</style>
+<h1>Faso's Client</h1><p>Your Client. Your Rules.</p>
+<section><input id="exp" placeholder="Link o ID del juego (opcional)"> <button id="play">JUGAR</button><p id="rbx"></p></section>
+<section>Perfil <select id="prof"><option value="potato">Potato</option><option value="low">Low</option><option value="balanced">Balanced</option></select>
+<p id="desc"></p><button id="boost">Activar alto rendimiento</button> <button id="restore">Restaurar plan</button>
+<p><small>En Roblox: Esc, Configuración, Modo de gráficos Manual, Calidad 1.</small></p></section>
+<section>CPU <span id="cpuT"></span><meter id="cpu" max="100" high="90"></meter>RAM <span id="ramT"></span><meter id="ram" max="100" high="85"></meter><small id="proc"></small></section>
+<p id="msg" role="status"></p><small>Creado por Faso</small>
+<script src="app.js"></script>
