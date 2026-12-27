@@ -1,18 +1,52 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><title>Faso's Client</title>
 <style>
-body{margin:0;padding:28px;background:#0B0B10;color:#F5F3FF;font:15px "Segoe UI",sans-serif}
-h1{margin:0;font-size:32px}p,small{color:#9CA3AF}
-section{background:#12121A;border-radius:10px;padding:16px;margin-top:14px}
-button,input,select{font:inherit;padding:9px 14px;border-radius:7px;border:1px solid #333348;background:#1b1b27;color:inherit}
-#play{background:#A78BFA;color:#0B0B10;font-weight:700;padding:12px 48px;border:0}
-input{width:55%}meter{width:100%}
-body.fx section{box-shadow:0 0 24px #60a5fa18;border:1px solid #a78bfa33}
+*{box-sizing:border-box}
+body{margin:0;padding:10px 24px;background:#0a0a0a;color:#fff;font:14px "Segoe UI",sans-serif;text-align:center}
+.bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+h1{margin:0;font:italic 900 54px/1.1 "Segoe UI Black","Segoe UI",sans-serif;text-shadow:0 3px 14px #000,0 0 30px #000}
+.tag{margin:0 auto 10px;width:max-content;padding:1px 16px;border-radius:20px;background:#000c;font-style:italic;font-weight:600}
+section,#exp,#rbx,#msg,button,select{background:#0e0e0ef2;border:1px solid #777;border-radius:12px;color:#fff;font:inherit}
+button,select{cursor:pointer;padding:9px}
+button:hover{background:#fff;color:#000}
+:focus-visible{outline:3px solid #a78bfa;outline-offset:2px}
+#play{display:block;margin:0 auto 8px;width:370px;border:2px solid #fff;border-radius:50px;font:900 40px/1.3 "Segoe UI Black","Segoe UI",sans-serif}
+#exp{width:420px;padding:9px 14px}
+#rbx{width:max-content;min-height:28px;margin:7px auto;padding:3px 16px;border-radius:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;text-align:left}
+section{padding:10px 14px}
+select{width:100%;font-weight:700}
+option{background:#111;color:#fff}
+p{margin:6px 0 0;color:#bbb}
+.btns{display:grid;gap:8px}
+b{float:right;font-size:18px}
+meter{display:block;width:100%;height:14px;background:none;margin-top:4px}
+meter::-webkit-meter-bar{background:#333;border:0;border-radius:8px;height:8px}
+meter::-webkit-meter-optimum-value,meter::-webkit-meter-suboptimum-value,meter::-webkit-meter-even-less-good-value{background:#fff;border-radius:8px}
+#msg{margin:0 0 4px;padding:7px 14px;color:#fff;text-align:left}
+#msg:empty{visibility:hidden}
+small{color:#bbb}
+footer{display:flex;justify-content:space-between;background:#000c;border-radius:8px;padding:2px 10px}
 </style>
-<h1>Faso's Client</h1><p>Your Client. Your Rules.</p>
-<section><input id="exp" placeholder="Link o ID del juego (opcional)"> <button id="play">JUGAR</button><p id="rbx"></p></section>
-<section>Perfil <select id="prof"><option value="potato">Potato</option><option value="low">Low</option><option value="balanced">Balanced</option></select>
-<p id="desc"></p><button id="boost">Activar alto rendimiento</button> <button id="restore">Restaurar plan</button>
-<p><small>En Roblox: Esc, Configuración, Modo de gráficos Manual, Calidad 1.</small></p></section>
-<section>CPU <span id="cpuT"></span><meter id="cpu" max="100" high="90"></meter>RAM <span id="ramT"></span><meter id="ram" max="100" high="85"></meter><small id="proc"></small></section>
-<p id="msg" role="status"></p><small>Creado por Faso</small>
+<svg class="bg" viewBox="0 0 760 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#eee" stroke-linecap="round">
+<path stroke-width="70" d="M-40 90C120-60 330 40 250 170S20 230 90 130"/>
+<path stroke-width="44" d="M-30 300C150 180 330 330 200 420S10 360 130 340"/>
+<path stroke-width="90" d="M800 60C640-30 480 90 570 210S800 250 720 130"/>
+<path stroke-width="55" d="M800 330C640 250 470 380 570 470S760 430 660 390"/>
+<path stroke-width="30" d="M-20 540C180 420 320 620 460 500S620 540 800 500"/>
+<path stroke-width="16" d="M200-20C300 90 470-30 560 40"/>
+</svg>
+<h1>Faso's Client</h1><div class="tag">Your Client. Your Rules.</div>
+<button id="play">▶ JUGAR</button>
+<input id="exp" placeholder="Link o ID del juego (opcional)" aria-label="Link o ID del juego">
+<div id="rbx"></div>
+<div class="row">
+<section><select id="prof" aria-label="Perfil"><option value="potato">Potato: máximo rendimiento</option><option value="low">Low: liviano</option><option value="balanced">Balanced: normal</option></select><p id="desc"></p></section>
+<div class="btns"><button id="boost">⚡ Activar alto rendimiento</button><button id="restore">↻ Restaurar plan</button></div>
+</div>
+<div class="row">
+<section>CPU <b id="cpuT"></b><meter id="cpu" max="100" high="90" aria-label="CPU"></meter></section>
+<section>RAM <b id="ramT"></b><meter id="ram" max="100" high="85" aria-label="RAM"></meter></section>
+</div>
+<div id="msg" role="status"></div>
+<footer><small id="proc"></small><small>Creado por Faso</small></footer>
 <script src="app.js"></script>
