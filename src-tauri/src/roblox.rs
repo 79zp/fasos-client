@@ -42,7 +42,7 @@ pub fn play(experience: String) -> Result<(), String> {
         let id = place_id(&experience).ok_or("Link o ID inválido.")?;
         format!("roblox://experiences/start?placeId={id}")
     };
-    Command::new("explorer.exe").arg(url).spawn().map(|_| ()).map_err(|e| e.to_string())
+    Command::new("rundll32").args(["url.dll,FileProtocolHandler", &url]).spawn().map(|_| ()).map_err(|e| e.to_string())
 }
 
 #[cfg(test)]
